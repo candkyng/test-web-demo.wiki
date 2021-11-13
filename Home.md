@@ -5,7 +5,7 @@ Find the directory of current python file containing the code:
 
 Wait until file exists
 
-`class FileIsPresent(object):
+ `class FileIsPresent(object):
 
     def __init__(self, path):
         self.path = path
@@ -13,4 +13,4 @@ Wait until file exists
     def __call__(self, driver):
         return os.path.isfile(self.path)`
 
-`WebDriverWait(self.driver, 60).until(FileIsPresent(filepath))`
+ `WebDriverWait(self.driver, 60).until(FileIsPresent(filepath))`
