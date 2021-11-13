@@ -4,6 +4,7 @@ Find the directory of current python file containing the code:
  `current_dir = os.path.dirname(__file__)`
 
 Wait until file exists
+
 `class FileIsPresent(object):
 
     def __init__(self, path):
