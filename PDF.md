@@ -24,15 +24,16 @@ Download WebDriver and PDF automatically
         driver = webdriver.Firefox(executable_path=GeckoDriverManager().install(), firefox_profile=profile)
 
 Read PDF using pdfminer
-<code>
-   from pdfminer.converter import TextConverter
-   from pdfminer.layout import LAParams
-   from pdfminer.pdfdocument import PDFDocument
-   from pdfminer.pdfinterp import PDFResourceManager, PDFPageInterpreter  # process_pdf
-   from pdfminer.pdfpage import PDFPage
-   from pdfminer.pdfparser import PDFParser
 
-   def get_content(self):
+
+    from pdfminer.converter import TextConverter
+    from pdfminer.layout import LAParams
+    from pdfminer.pdfdocument import PDFDocument
+    from pdfminer.pdfinterp import PDFResourceManager, PDFPageInterpreter  # process_pdf
+    from pdfminer.pdfpage import PDFPage
+    from pdfminer.pdfparser import PDFParser
+
+    def get_content(self):
 
         # See documentation at https://pdfminersix.readthedocs.io/_/downloads/en/latest/pdf/
         output_string = StringIO()
@@ -52,4 +53,4 @@ Read PDF using pdfminer
             text = output_string.getvalue()
 
         return text
-</code>
+</java>
