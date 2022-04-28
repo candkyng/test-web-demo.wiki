@@ -22,3 +22,34 @@ Download WebDriver and PDF automatically
         profile.set_preference("browser.download.manager.showWhenStarting", False);
         profile.set_preference("pdfjs.disabled", True);
         driver = webdriver.Firefox(executable_path=GeckoDriverManager().install(), firefox_profile=profile)
+
+Read PDF using pdfminer
+
+from pdfminer.converter import TextConverter
+from pdfminer.layout import LAParams
+from pdfminer.pdfdocument import PDFDocument
+from pdfminer.pdfinterp import PDFResourceManager, PDFPageInterpreter  # process_pdf
+from pdfminer.pdfpage import PDFPage
+from pdfminer.pdfparser import PDFParser
+
+
+   def get_content(self):
+
+        # See documentation at https://pdfminersix.readthedocs.io/_/downloads/en/latest/pdf/
+        output_string = StringIO()
+        with open(self.pdf_path, mode='rb') as f:
+            parser = PDFParser(f)
+            doc = PDFDocument(parser)
+            rsrcmgr = PDFResourceManager()
+
+            device = TextConverter(rsrcmgr, output_string, laparams=LAParams())
+            interpreter = PDFPageInterpreter(rsrcmgr, device)
+
+            # Extract text
+            for page in PDFPage.create_pages(doc):
+                interpreter.process_page(page)
+
+            # Get text from StringIO
+            text = output_string.getvalue()
+
+        return text
